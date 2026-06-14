@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>《诡校尸姐》3房15平校园恐怖主题</title>
+<style>
+        :root {
+            --bg: #08090b;
+            --panel: #121318;
+            --panel2: #181a20;
+            --red: #b31622;
+            --red2: #ff3348;
+            --gold: #c9a356;
+            --ink: #eeeeee;
+            --muted: #aaa4a4;
+            --line: rgba(255,255,255,.13);
+            --green: #59d98e;
+            --blue: #79b7ff;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            background:
+                radial-gradient(circle at 20% 0%, rgba(179,22,34,.22), transparent 28%),
+                radial-gradient(circle at 80% 10%, rgba(201,163,86,.12), transparent 24%),
+                linear-gradient(180deg, #050506 0%, #0b0b0d 40%, #070708 100%);
+            color: var(--ink);
+            font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
+            line-height: 1.72;
+            letter-spacing: 0;
+        }
+        .page {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 28px 22px 80px;
+        }
+        .cover {
+            min-height: 620px;
+            border: 1px solid rgba(201,163,86,.35);
+            background:
+                linear-gradient(90deg, rgba(0,0,0,.75), rgba(0,0,0,.28)),
+                repeating-linear-gradient(90deg, rgba(255,255,255,.035) 0 1px, transparent 1px 96px),
+                linear-gradient(135deg, #111216, #070708 60%, #19070a);
+            position: relative;
+            overflow: hidden;
+            padding: 64px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 22px 70px rgba(0,0,0,.45);
+        }
+        .cover:before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(transparent 0 88%, rgba(179,22,34,.22)),
+                radial-gradient(circle at 78% 48%, rgba(255,255,255,.08), transparent 18%);
+            pointer-events: none;
+        }
+        .cover:after {
+            content: "17";
+            position: absolute;
+            right: 72px;
+            bottom: -78px;
+            color: rgba(255,255,255,.04);
+            font-size: 280px;
+            font-weight: 900;
+            line-height: 1;
+        }
+        .cover-inner { position: relative; z-index: 1; }
+        .eyebrow {
+            color: var(--gold);
+            font-size: 18px;
+            margin-bottom: 24px;
+            border-left: 4px solid var(--red);
+            padding-left: 14px;
+        }
+        h1 {
+            margin: 0;
+            font-size: clamp(58px, 8vw, 116px);
+            line-height: 1;
+            color: #fff;
+            text-shadow: 0 0 24px rgba(179,22,34,.55);
+            letter-spacing: 0;
+        }
+        .subtitle {
+            margin-top: 18px;
+            color: #f0d28a;
+            font-size: clamp(22px, 3vw, 34px);
+            font-weight: 700;
+        }
+        .tagline {
+            max-width: 760px;
+            margin-top: 28px;
+            color: #ddd;
+            font-size: 18px;
+        }
+        .cover-meta {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 12px;
+            margin-top: 42px;
+        }
+        .meta-card, .card, .flow, .flow-block, .warn, .good, .quote {
+            border: 1px solid var(--line);
+            background: rgba(18,19,24,.86);
+        }
+        .meta-card {
+            padding: 16px;
+            min-height: 92px;
+        }
+        .meta-card b {
+            display: block;
+            color: var(--gold);
+            font-size: 13px;
+            margin-bottom: 6px;
+        }
+        .meta-card span {
+            font-size: 20px;
+            font-weight: 700;
+        }
+        section {
+            margin-top: 34px;
+            padding: 30px;
+            background: rgba(12,13,16,.75);
+            border: 1px solid rgba(255,255,255,.09);
+        }
+        h2 {
+            margin: 0 0 20px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid rgba(201,163,86,.38);
+            color: #fff;
+            font-size: 28px;
+        }
+        h3 {
+            margin: 22px 0 12px;
+            color: #f2cd78;
+            font-size: 21px;
+        }
+        p { margin: 8px 0; }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+        }
+        .grid.two { grid-template-columns: repeat(2, 1fr); }
+        .card {
+            padding: 18px;
+            background: linear-gradient(180deg, rgba(24,26,32,.95), rgba(12,13,16,.95));
+        }
+        .card .label {
+            color: var(--gold);
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .quote {
+            padding: 18px 22px;
+            margin: 16px 0;
+            color: #f5e9c8;
+            border-left: 4px solid var(--red);
+            background: rgba(179,22,34,.12);
+        }
+        .warn {
+            padding: 16px 18px;
+            border-color: rgba(255,51,72,.38);
+            background: rgba(179,22,34,.14);
+            color: #ffd9dc;
+        }
+        .good {
+            padding: 16px 18px;
+            border-color: rgba(89,217,142,.35);
+            background: rgba(89,217,142,.1);
+            color: #d8ffe6;
+        }
+        .flow, .flow-block {
+            margin: 18px 0;
+            padding: 22px;
+            background: linear-gradient(90deg, rgba(179,22,34,.12), rgba(18,19,24,.96));
+        }
+        .flow h3, .flow-block h3 {
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 16px 0 0;
+            padding: 12px;
+            border: 1px solid rgba(255,255,255,.12);
+            background: rgba(0,0,0,.28);
+        }
+        .legend span {
+            display: inline-block;
+            padding: 4px 10px;
+            border: 1px solid rgba(255,255,255,.16);
+            background: rgba(255,255,255,.05);
+            font-size: 13px;
+        }
+        .scare {
+            color: #ff7b87;
+            font-weight: 700;
+        }
+        .light {
+            color: #ffd36a;
+            font-weight: 700;
+        }
+        .section-note {
+            padding: 14px 16px;
+            border: 1px dashed rgba(201,163,86,.5);
+            color: #f3ddb0;
+            background: rgba(201,163,86,.07);
+            margin: 14px 0;
+        }
+        .time {
+            display: inline-block;
+            color: #fff;
+            background: var(--red);
+            padding: 2px 8px;
+            font-size: 13px;
+        }
+        .voice { color: var(--blue); font-weight: 700; }
+        .machine { color: var(--green); font-weight: 700; }
+        .prop { color: var(--gold); font-weight: 700; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 14px 0;
+            font-size: 14px;
+        }
+        th, td {
+            border: 1px solid rgba(255,255,255,.13);
+            padding: 10px 9px;
+            vertical-align: top;
+        }
+        th {
+            background: rgba(179,22,34,.28);
+            color: #fff;
+        }
+        td { color: #e4e4e4; }
+        .small { color: var(--muted); font-size: 13px; }
+        .layout {
+            display: grid;
+            grid-template-columns: 1.15fr .85fr;
+            gap: 20px;
+            align-items: stretch;
+        }
+        svg {
+            width: 100%;
+            height: auto;
+            display: block;
+            background: #090a0c;
+            border: 1px solid rgba(255,255,255,.1);
+        }
+        .pill {
+            display: inline-block;
+            border: 1px solid rgba(201,163,86,.42);
+            color: #f2d58d;
+            padding: 3px 9px;
+            margin: 4px 4px 4px 0;
+            background: rgba(201,163,86,.08);
+            font-size: 13px;
+        }
+        .toc {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            margin-top: 16px;
+        }
+        .toc div {
+            border: 1px solid var(--line);
+            padding: 10px;
+            color: #ddd;
+            background: rgba(255,255,255,.035);
+        }
+        @media (max-width: 860px) {
+            .cover { padding: 34px 24px; min-height: auto; }
+            .cover-meta, .grid, .grid.two, .layout, .toc { grid-template-columns: 1fr; }
+            section { padding: 20px; }
+            table { font-size: 12px; }
+        }
+    
+
+/* ===== image2 高级真实感视觉图纸插入样式 ===== */
+.ai2-section, .ai2-block {
+    margin: 22px 0 8px;
+    padding: 20px;
+    border: 1px solid rgba(201,163,86,.36);
+    background:
+        linear-gradient(135deg, rgba(201,163,86,.10), rgba(179,22,34,.08) 42%, rgba(0,0,0,.18)),
+        rgba(11,12,16,.86);
+    box-shadow: 0 16px 45px rgba(0,0,0,.34);
+}
+.ai2-section h2, .ai2-block .ai2-title {
+    margin: 0 0 8px;
+    padding: 0;
+    border: 0;
+    color: #f6d58e;
+    font-size: 22px;
+    letter-spacing: .02em;
+}
+.ai2-block .ai2-title:before { content: "▣ "; color: #ff3348; }
+.ai2-note {
+    margin: 6px 0 16px;
+    color: #d8d0bd;
+    font-size: 14px;
+    line-height: 1.65;
+}
+.ai2-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+.ai2-grid.one { grid-template-columns: 1fr; }
+.ai2-grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ai2-figure {
+    margin: 0;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,.14);
+    background: rgba(0,0,0,.40);
+}
+.ai2-figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: #050506;
+}
+.ai2-figure figcaption {
+    padding: 10px 12px;
+    color: #eee0bd;
+    font-size: 13px;
+    border-top: 1px solid rgba(255,255,255,.10);
+    background: rgba(0,0,0,.32);
+}
+.ai2-tagrow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+}
+.ai2-tagrow span {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 9px;
+    border: 1px solid rgba(201,163,86,.34);
+    color: #f1d392;
+    background: rgba(201,163,86,.07);
+    font-size: 12px;
+}
+.ai2-material-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+    font-size: 13px;
+}
+.ai2-material-table th, .ai2-material-table td {
+    border: 1px solid rgba(255,255,255,.13);
+    padding: 8px 10px;
+    vertical-align: top;
+}
+.ai2-material-table th { color: #f5d184; background: rgba(201,163,86,.08); }
+.ai2-material-table td { color: #ddd; background: rgba(0,0,0,.18); }
+@media (max-width: 780px) {
+    .ai2-grid, .ai2-grid.three { grid-template-columns: 1fr; }
+    .ai2-section, .ai2-block { padding: 14px; }
+}
+</style>
+</head>
+<body>
+<main class="page">
+<header class="cover">
+<div class="cover-inner">
+<div class="eyebrow">15㎡小面积 · 3房校园恐怖 · 无NPC声光电单线主题</div>
+<h1>诡校尸姐</h1>
+<div class="subtitle">不要叫她尸姐，她有名字。</div>
+<p class="tagline">三间房完成一条完整恐怖链路：旧教室公开点名，女厕单人补交检讨，办公室复原真相。玩家不是来逃离学校，而是被迫替一个被污名化的学姐交出最后一份证据。</p>
+</div>
+<div class="cover-meta">
+<div class="meta-card"><b>面积</b><span>15㎡</span><p class="small">教室6㎡ / 厕所4㎡ / 办公室3㎡ / 设备缓冲约2㎡</p></div>
+<div class="meta-card"><b>房间</b><span>3房</span><p class="small">直线动线，适合小店高坪效</p></div>
+<div class="meta-card"><b>时长</b><span>60分钟</span><p class="small">紧凑恐怖+轻推理</p></div>
+<div class="meta-card"><b>人数</b><span>2-4人</span><p class="small">推荐3人，支持2人</p></div>
+<div class="meta-card"><b>NPC</b><span>0名</span><p class="small">全靠广播、屏幕、灯光、机关假体</p></div>
+</div>
+</header><section class="ai2-section"><h2>image2高级真实感视觉图纸包</h2><p class="ai2-note">以下图片已按文案流程插入：海报图、场景效果图、木工机关道具三视图、打印物料图。整体采用冷蓝灰校园废墟、压迫灯光、真实材质和高端商业展示风格。</p><div class="ai2-block"><div class="ai2-title">主题海报｜《诡校尸姐》</div><p class="ai2-note">用于门店宣传、线上团购封面、朋友圈/小红书首图。</p><div class="ai2-grid one"><figure class="ai2-figure"><img alt="海报图：废弃校道、吊钟、301教室与远处女学生剪影，突出“不要靠近”的核心恐怖记忆点。" loading="lazy" src="guixiao_image2_assets/poster_main.png"/><figcaption>海报图：废弃校道、吊钟、301教室与远处女学生剪影，突出“不要靠近”的核心恐怖记忆点。</figcaption></figure></div><div class="ai2-tagrow"><span>海报图</span><span>宣传主视觉</span><span>3:4竖版</span></div></div></section>
+<div class="legend">
+<span class="voice">蓝色：语音/广播</span>
+<span class="machine">绿色：机关/输入输出</span>
+<span class="light">黄色：灯光/氛围</span>
+<span class="scare">红色：惊吓/高能</span>
+<span class="prop">金色：道具/线索</span>
+</div>
+<section>
+<h2>一、主题基础信息</h2>
+<div class="grid">
+<div class="card"><div class="label">主题类型</div><p>校园恐怖 / 小面积声光电 / 单线压迫 / 真相反转</p></div>
+<div class="card"><div class="label">刺激指数</div><p>★★★★☆</p><p class="small">无真人接触，但厕所单线、镜面高能、门锁压迫较强。</p></div>
+<div class="card"><div class="label">谜题难度</div><p>★★★☆☆</p><p class="small">以线索复原、顺序判断、物品归位为主，不做重推理。</p></div>
+<div class="card"><div class="label">核心卖点1</div><p>公开点名单线：黑板红灯随机点名，玩家当场被选去女厕。</p></div>
+<div class="card"><div class="label">核心卖点2</div><p>厕所高能：隔间敲门、镜面显字、马桶震动、假手递证据。</p></div>
+<div class="card"><div class="label">核心卖点3</div><p>反转结局：玩家最后亲手选择“销毁档案”或“公开真相”。</p></div>
+</div>
+<h3>主题特色：</h3>
+<p>① 15㎡小面积高密度恐怖：三房分别承担“规则压迫、单线高能、真相反转”，避免小空间只堆装饰。</p>
+<p>② 无NPC但有实体惊吓：采用桌洞假手、隔间反敲、镜面显字、马桶震动、假手递证、门板拍击、监控闪影等机关完成演绎。</p>
+<p>③ 单线不只是走黑路：被点名玩家需要检查隔间、读镜面、与外场水闸配合、取证据、念出名字，恐怖和任务绑定。</p>
+<p>④ 结局有传播记忆点：玩家最后不是单纯开门，而是把“尸姐”恢复成“许清禾”，恐怖后有情绪释放。</p>
+<div class="quote">设计基调：不是“女鬼害人”，而是“所有人都叫她尸姐，却没有人记得她叫许清禾”。恐怖来自学校规则、集体沉默和被迫独自进入女厕的身体压迫。</div>
+</section>
+<section>
+<h2>二、空间布局与房间动线</h2>
+<div class="layout">
+<div>
+<svg aria-label="诡校尸姐平面布局图" role="img" viewbox="0 0 780 430">
+<defs>
+<filter id="glow"><fegaussianblur result="blur" stddeviation="2.5"></fegaussianblur><femerge><femergenode in="blur"></femergenode><femergenode in="SourceGraphic"></femergenode></femerge></filter>
+<marker id="arrow" markerheight="6" markerwidth="6" orient="auto-start-reverse" refx="8" refy="5" viewbox="0 0 10 10">
+<path d="M 0 0 L 10 5 L 0 10 z" fill="#fff"></path>
+</marker>
+</defs>
+<rect fill="#141821" height="230" stroke="#c9a356" stroke-width="3" width="360" x="20" y="30"></rect>
+<rect fill="#12161b" height="180" stroke="#b31622" stroke-width="3" width="220" x="400" y="30"></rect>
+<rect fill="#181a20" height="180" stroke="#79b7ff" stroke-width="3" width="120" x="640" y="30"></rect>
+<rect fill="#0d0e12" height="90" stroke="#555" stroke-dasharray="8 7" stroke-width="2" width="740" x="20" y="280"></rect>
+<text fill="#fff" font-size="26" font-weight="700" x="150" y="64">第一房：旧教室 6㎡</text>
+<text fill="#fff" font-size="24" font-weight="700" x="446" y="64">第二房：女厕 4㎡</text>
+<text fill="#fff" font-size="20" font-weight="700" x="655" y="64">第三房</text>
+<text fill="#fff" font-size="20" font-weight="700" x="654" y="92">办公室 3㎡</text>
+<rect fill="#282c34" height="42" stroke="#aaa" width="54" x="52" y="92"></rect>
+<rect fill="#282c34" height="42" stroke="#aaa" width="54" x="130" y="92"></rect>
+<rect fill="#282c34" height="42" stroke="#aaa" width="54" x="208" y="92"></rect>
+<rect fill="#282c34" height="42" stroke="#aaa" width="54" x="286" y="92"></rect>
+<text fill="#f2d58d" font-size="16" x="58" y="120">课桌</text>
+<text fill="#f2d58d" font-size="16" x="136" y="120">课桌</text>
+<text fill="#f2d58d" font-size="16" x="214" y="120">17号</text>
+<text fill="#f2d58d" font-size="16" x="292" y="120">课桌</text>
+<rect fill="#101010" height="36" stroke="#59d98e" width="258" x="62" y="190"></rect>
+<text fill="#59d98e" font-size="18" x="92" y="214">黑板 / 点名红灯 / 隐藏字</text>
+<rect fill="#222" height="92" stroke="#aaa" width="72" x="410" y="92"></rect>
+<rect fill="#222" height="92" stroke="#aaa" width="72" x="508" y="92"></rect>
+<text fill="#f2d58d" font-size="16" x="420" y="146">第一隔</text>
+<text fill="#ff3348" font-size="16" x="518" y="146">第二隔</text>
+<circle cx="462" cy="188" fill="#79b7ff" filter="url(#glow)" r="9"></circle>
+<text fill="#79b7ff" font-size="14" x="418" y="206">镜面显字</text>
+<rect fill="#222" height="40" stroke="#c9a356" width="92" x="652" y="112"></rect>
+<text fill="#f2d58d" font-size="15" x="662" y="138">档案柜</text>
+<circle cx="700" cy="178" fill="#b31622" filter="url(#glow)" r="15"></circle>
+<text fill="#fff" font-size="14" x="664" y="204">广播按钮</text>
+<path d="M380 145 L400 145" marker-end="url(#arrow)" stroke="#fff" stroke-width="4"></path>
+<path d="M620 130 L640 130" stroke="#fff" stroke-width="4"></path>
+<text fill="#aaa" font-size="18" x="80" y="330">约2㎡设备缓冲/门厅：主控箱、监控、灭火器、应急开关、工作人员取物口</text>
+<text fill="#ff3348" font-size="18" x="43" y="255">动线：教室集体入场 → 点名选人 → 单人进厕所 → 全员进办公室 → 广播结局</text>
+</svg>
+</div>
+<div class="card">
+<div class="label">推荐动线</div>
+<p><b>入口/戴眼罩</b> → 第一房旧教室 → 第二房女厕单线 → 第三房办公室 → 出口。</p>
+<p><b>第一房6㎡</b>：承担人数容纳、开场规则、公开点名和第一轮线索。</p>
+<p><b>第二房4㎡</b>：只允许被点名玩家先进入，其他玩家留在教室水闸面板辅助。</p>
+<p><b>第三房3㎡</b>：全员挤压式进入，办公桌和档案柜形成结局选择。</p>
+<div class="warn">面积很小，追逐不做真实奔跑，改为“倒计时警报+门锁压迫+灯光追赶”的模拟追逐。所有门锁必须有内开/中控/机械三重应急。</div>
+</div>
+</div>
+</section>
+<section>
+<h2>三、故事背景介绍</h2>
+<p>青槐中学旧教学楼里，一直流传着一个名字：尸姐。</p>
+<p>传闻她是高三三班的学姐，脸色常年发白，总喜欢坐在教室最后一排不说话。有人说她半夜在女厕第二隔间梳头，有人说她会在晚自习点名时替缺勤的人答“到”。后来学校封楼，关于她的档案只剩下一句冰冷记录：</p>
+<div class="quote">“许清禾，女，高三三班，2009年10月17日因长期旷课办理自动退学。”</div>
+<p>但真相不是退学。许清禾是高三三班的学习委员，她发现班主任谭致远私下出售保送资料，并把贫困生助学金挪给关系户。她留下录音，准备在校庆广播里举报。事情败露后，她被同学起哄叫成“尸姐”，又被谭致远安排“补交检讨”，独自锁进女厕第二隔间。她有哮喘，药被扣在办公室抽屉里。那一夜，广播里一直在点名，厕所门一直没有打开。</p>
+<p>学校为了保住名声，把她的死亡改成退学，把所有证据拆成三份：一份藏在教室座位表里，一份藏在女厕水箱里，一份锁在办公室档案柜。多年后旧楼拆除前，玩家作为校史纪录片小组进入旧楼取景，却被一段旧广播强行改成“2009届高三三班补课学生”。</p>
+<h3>真相设定</h3>
+<table>
+<tr><th>表层传说</th><th>真实事件</th><th>玩家需要证明</th></tr>
+<tr><td>尸姐半夜在厕所吓人。</td><td>许清禾被锁在女厕第二隔间，因哮喘发作死亡。</td><td>她不是鬼怪源头，而是被害者。</td></tr>
+<tr><td>她自动退学，精神异常。</td><td>退学记录由班主任伪造，药盒和录音笔被扣押。</td><td>退学日期、点名记录、药盒日期互相矛盾。</td></tr>
+<tr><td>不要叫她名字，否则会被带走。</td><td>所有人只叫她尸姐，故意抹掉她的名字。</td><td>最终必须在广播里念出“许清禾”。</td></tr>
+</table>
+</section>
+<section>
+<h2>四、玩家身份与任务目标</h2>
+<div class="grid two">
+<div class="card">
+<div class="label">玩家表层身份</div>
+<p>玩家是青槐中学校庆纪录片小组，被校方安排进入旧楼拍摄“最后一间教室”。</p>
+</div>
+<div class="card">
+<div class="label">玩家被旧楼识别后的身份</div>
+<p>玩家被广播系统识别为“2009届高三三班补课学生”，必须完成晚自习点名、女厕值日、办公室交卷三项流程。</p>
+</div>
+</div>
+<h3>玩家总目标</h3>
+<p>在60分钟内找到三份证据，证明许清禾不是退学，不是传说里的“尸姐”，而是在2009年10月17日被锁在女厕后死亡。最终进入办公室广播台，选择公开真相并逃离旧楼。</p>
+<p><span class="pill">任务一：复原座位表</span><span class="pill">任务二：找出17号缺勤真相</span><span class="pill">任务三：单人进入女厕</span><span class="pill">任务四：取回录音笔和药盒</span><span class="pill">任务五：办公室公开广播</span></p>
+</section>
+<section>
+<h2>五、无NPC执行设定</h2>
+<table>
+<tr><th>恐怖来源</th><th>执行方式</th><th>体验效果</th></tr>
+<tr><td>广播里的班主任</td><td>多段MP3音频，冷静点名、威胁、催促。</td><td>让玩家觉得学校规则还在运行。</td></tr>
+<tr><td>许清禾的存在</td><td>女声耳语、镜面显字、桌洞掉落、屏幕闪现。</td><td>不是实体追人，而是不断纠正玩家对真相的判断。</td></tr>
+<tr><td>厕所单线压迫</td><td>隔间门磁簧、马桶压力、喷气、假手推杆、灯光熄灭。</td><td>被点名玩家有明确操作和高能反馈。</td></tr>
+<tr><td>“主任来了”模拟追逐</td><td>办公室门外红光、脚步低频、倒计时、门板震动。</td><td>无NPC也能制造被逼进最后房的急迫感。</td></tr>
+<tr><td>结局反转</td><td>三个证据IC点+两按钮分支音频。</td><td>玩家亲手从“封存”改成“公开”。</td></tr>
+</table>
+</section>
+<section>
+<h2>六、核心惊吓点总表</h2>
+<div class="section-note">加强原则：每个惊吓点都必须有“触发动作、恐怖反馈、线索收益、安全边界”。不做纯粹无意义爆闪，吓完之后一定让玩家更接近真相。</div>
+<table>
+<tr><th>序号</th><th>位置</th><th>触发动作</th><th>惊吓效果</th><th>玩家收益</th><th>安全边界</th></tr>
+<tr><td>01</td><td>教室摘眼罩</td><td>开场语音结束</td><td>最后一排17号桌灯单独亮，桌洞里传出指甲刮木声。</td><td>玩家注意17号座位。</td><td>只做声音和灯光。</td></tr>
+<tr><td>02</td><td>黑板复原</td><td>四张材料贴对</td><td>全班课桌同时敲一下，黑板出现一行红字：“别点我的名”。</td><td>提示点名和17号有关。</td><td>敲击器装在桌底，力度小。</td></tr>
+<tr><td>03</td><td>17号桌洞</td><td>玩家打开桌洞取袖章</td><td>桌洞内假手向外弹出半掌，抓住袖章旁边的检讨书，不碰玩家。</td><td>获得检讨书和单线袖章。</td><td>软胶假手，弹出距离小于12cm。</td></tr>
+<tr><td>04</td><td>女厕门口</td><td>单线玩家进入并关门</td><td>门外红灯亮，门内广播说“门关上后才算开始”，随后第二隔间轻敲三下。</td><td>单线正式开始。</td><td>门内可开，保留应急按钮。</td></tr>
+<tr><td>05</td><td>女厕镜子</td><td>按顺序检查第一隔、第二隔、水箱</td><td>镜中短暂出现站在玩家身后的校服影子，玩家回头时只剩校服挂钩。</td><td>提示“不要只看实体，要看镜子”。</td><td>用镜面膜/屏幕实现，无真人。</td></tr>
+<tr><td>06</td><td>水闸协作</td><td>外场开错污水</td><td>厕所红灯爆闪、排风口传出咳嗽声，马桶盖轻跳一次。</td><td>错误反馈，教会玩家避开污水。</td><td>爆闪不超过3秒。</td></tr>
+<tr><td>07</td><td>第二隔间</td><td>冷水→热水顺序正确</td><td>第二隔间门缝下方假手递举报信，隔间内同时掉下一只旧校鞋。</td><td>获得举报信、电池、钥匙牌。</td><td>假手低速推杆，校鞋轻物下落。</td></tr>
+<tr><td>08</td><td>办公室门前</td><td>钥匙牌贴门</td><td>倒计时30秒，教室方向传来拍门声，脚步低频逼近。</td><td>推动全员进办公室。</td><td>不做真实追逐。</td></tr>
+<tr><td>09</td><td>办公室电话</td><td>玩家拿起电话</td><td>电话里先是校医急促求助，随后电话线旁抽屉自己弹开。</td><td>获得药盒线索。</td><td>抽屉弹开距离受限。</td></tr>
+<tr><td>10</td><td>最终错误按钮</td><td>直接按销毁档案</td><td>全场黑1秒，所有课桌灯从远处依次亮起，广播里全班回答“到”。</td><td>提示不能继续沉默。</td><td>黑场不超过1秒，出口不开。</td></tr>
+</table>
+</section>
+<section>
+<h2>七、游戏前场外说明</h2>
+<div class="flow">
+<h3><span class="time">入场前2分钟</span>工作人员口播</h3>
+<p>“各位是青槐中学校庆纪录片小组，今天只需要拍摄旧楼最后三处场景：高三三班、女厕、班主任办公室。旧楼线路不稳定，里面可能有突然断电、响声、烟雾、闪光。主题无真人NPC，不会有人主动接触你们。若身体不适，请喊‘暂停’，我们会开灯接出。”</p>
+<p>“注意，厕所单线会有一名玩家单独进入，但不会被反锁，门内有应急按钮。游戏中听到广播时，请优先执行广播指令。”</p>
+</div>
+<div class="warn">安全边界：不做真实追跑，不做演员肢体接触，不做水面湿滑，不做完全密闭锁人。单线空间保留摄像头、通风、应急按钮、内开门锁。</div>
+</section>
+<section>
+<h2>八、主题流程（加强恐怖版）</h2>
+<div class="flow">
+<h3><span class="time">0-5分钟</span>第一幕：旧教室入场，晚自习开始</h3>
+<p><b>场景：</b>第一房旧教室6㎡。四张旧课桌、一块黑板、讲台、后墙奖状、角落旧电视。桌面有校史拍摄任务单，但内容被红笔划掉。</p>
+<p><b>入场状态：</b>玩家摘眼罩后坐在课桌旁，顶灯昏黄，黑板上只有半句粉笔字：“高三三班，今晚补点名。”教室门上锁。</p>
+<p><span class="voice">语音001：</span>“高三三班晚自习，现在开始。所有同学坐回座位。今晚不讲新课，只补一件旧事。点到名字的人，回答‘到’。”</p>
+<p><b>玩家目标：</b>确认自己为什么被困在旧教室，并找到开场任务。</p>
+<p><span class="prop">线索：</span>拍摄任务单背面写着“先找到17号座位”。四张桌牌分别是5号、9号、17号、31号，其中17号桌洞被封住。</p>
+<p><span class="scare">惊吓：</span>语音结束后，最后一排17号桌灯单独亮起，桌洞里传出指甲刮木声，持续4秒后停止。玩家靠近桌洞时，桌洞内只露出一截红色值日袖章。</p>
+<p><span class="machine">机关：</span>中控开局后，out1教室黄灯50%，mp3-001播放，out2黑板上方红灯慢闪，out3教室门磁力锁保持通电。</p>
+<p><span class="light">灯光：</span>全黑摘眼罩 → 顶灯昏黄 → 17号桌灯冷白独亮 → 黑板红灯慢闪。</p>
+<p><span class="prop">道具：</span>校史拍摄任务单、四张桌牌、封住的17号桌洞、红色值日袖章露角。</p>
+<p><b>复位：</b>桌牌回桌面，任务单放第一张课桌，17号桌洞封条复位。</p>
+<div class="ai2-block"><div class="ai2-title">场景效果图｜第一幕旧教室入场</div><p class="ai2-note">对应文案“第一房旧教室6㎡”：四张旧课桌、黑板、讲台、后墙奖状、旧电视、月考倒计时与门外红光都在画面中落位，适合给木工、美工和灯光师统一氛围。</p><div class="ai2-grid one"><figure class="ai2-figure"><img alt="旧教室场景效果图：湿冷地面、破旧课桌、黑板倒计时、门外红光。" loading="lazy" src="guixiao_image2_assets/scene_classroom.png"/><figcaption>旧教室场景效果图：湿冷地面、破旧课桌、黑板倒计时、门外红光。</figcaption></figure></div><div class="ai2-tagrow"><span>场景效果图</span><span>旧教室</span><span>开场氛围</span></div></div></div>
+<div class="flow">
+<h3><span class="time">5-12分钟</span>第二幕：复原座位表，找到“尸姐”的名字</h3>
+<p>玩家在教室里找到四张残缺材料：成绩排名、值日表、座位表边角、校庆照片。表面看是普通校园线索，但四份材料都指向同一人：17号许清禾。</p>
+<p><span class="prop">线索设计：</span></p>
+<table>
+<tr><th>线索</th><th>位置</th><th>信息</th><th>用途</th></tr>
+<tr><td>成绩排名</td><td>讲台抽屉外侧夹层</td><td>许清禾长期第一，10月后突然空白。</td><td>证明她不是普通旷课。</td></tr>
+<tr><td>值日表</td><td>后墙奖状背面</td><td>10月17日女厕值日：17号。</td><td>指向第二房厕所。</td></tr>
+<tr><td>座位表边角</td><td>黑板擦盒中</td><td>17号坐第三排靠窗。</td><td>解开17号桌洞。</td></tr>
+<tr><td>校庆照片</td><td>旧电视下方</td><td>照片背面写“别叫她尸姐”。</td><td>建立情绪反转。</td></tr>
+</table>
+<p><b>操作：</b>玩家将四张材料按“成绩、座位、值日、照片”贴回黑板磁吸区。正确后，黑板下方暗格弹开。</p>
+<p><span class="voice">语音002：</span>“17号，许清禾。你又不回答。班里的人都说你喜欢装死，那今晚就由你来补交检讨。”</p>
+<p><span class="machine">机关：</span>in1-in4四点IC识别正确，out4黑板暗格电磁锁断电，mp3-002播放，out5 UV灯点亮，黑板出现“第二隔间”。</p>
+<p><span class="scare">惊吓：</span>语音说到“装死”时，四张课桌底部敲击器同时敲一下，旧电视雪花屏闪出一帧女生坐在17号位的画面。</p>
+<p><span class="light">灯光：</span>黑板UV字显现 → 课桌灯瞬灭1秒 → 旧电视白屏闪一下 → 恢复昏黄顶灯。</p>
+<p><span class="prop">道具：</span>四张磁吸材料、黑板暗格、半截钥匙、旧电视雪花屏素材。</p>
+<p><b>转场动机：</b>玩家知道17号和女厕值日有关，但厕所门暂不开，必须先打开17号桌洞。</p>
+<div class="ai2-block"><div class="ai2-title">打印物料图｜座位表/成绩单/值日表/失踪通告</div><p class="ai2-note">对应文案“四张残缺材料”：成绩排名、值日表、座位表边角、校庆照片等线索被整合为可生产物料，统一旧纸张、档案印章、手写字迹和血迹污渍风格。</p><div class="ai2-grid one"><figure class="ai2-figure"><img alt="打印物料图：学生证、教师证、成绩单、班级名册、校规、失踪通告、日记残页、线索纸条、档案记录、结局回顾卡。" loading="lazy" src="guixiao_image2_assets/print_materials_board.png"/><figcaption>打印物料图：学生证、教师证、成绩单、班级名册、校规、失踪通告、日记残页、线索纸条、档案记录、结局回顾卡。</figcaption></figure></div><div class="ai2-tagrow"><span>打印物料</span><span>线索包</span><span>可直接给美工拆版</span></div></div></div>
+<div class="flow">
+<h3><span class="time">12-18分钟</span>第三幕：17号桌洞，公开点名单线</h3>
+<p>玩家用黑板暗格里的半截钥匙打开17号桌洞。桌洞里不是普通课本，而是一张被撕烂的检讨书。检讨书抬头写着：“我不该举报谭老师。”</p>
+<p><b>关键反差：</b>玩家第一次发现“尸姐”的事件不是灵异，而是举报和威胁。</p>
+<p><span class="prop">道具：</span>半截钥匙、检讨书碎片、红色值日袖章、总水闸面板钥匙。</p>
+<p><b>单线触发：</b>玩家取出红色值日袖章后，教室所有桌灯熄灭，黑板红灯快速扫过每张课桌，最后停在一名玩家面前。广播点名该玩家去女厕。</p>
+<p><span class="voice">语音003：</span>“今天的值日生已经选好了。戴上袖章，去女厕第二隔间，把17号没交完的检讨拿回来。其他同学留在教室，不许离座。”</p>
+<p><span class="scare">惊吓：</span>玩家拉出袖章的瞬间，桌洞内软胶假手弹出半掌并抓住检讨书边缘，随后缩回。假手不碰玩家，只制造“桌洞里有人”的错觉。</p>
+<p><span class="machine">机关：</span>in5红袖章取物感应触发，out6四张课桌红灯轮闪，out7指定座位红灯常亮，out8厕所门磁力锁断电8秒，out30桌洞假手电磁弹出后回收，mp3-003播放。</p>
+<p><span class="light">灯光：</span>全教室黑场0.5秒 → 四桌红灯轮扫 → 被选玩家桌灯红色常亮 → 厕所门缝透冷光。</p>
+<div class="warn">运营建议：所谓“随机点名”可由中控预设，也可做四座位灯循环后停灯。若被选玩家抗拒，工作人员可用监控口播：“可更换值日生，请同伴替换。”</div>
+<div class="ai2-block"><div class="ai2-title">木工道具图｜17号桌洞/课桌惊吓机关</div><p class="ai2-note">对应文案“桌洞内软胶假手弹出半掌”：提供等轴测效果、正视图、侧视图、俯视图、机关剖面与尺寸。建议按现场复尺调整，假手只做视觉惊吓，不接触玩家。</p><div class="ai2-grid one"><figure class="ai2-figure"><img alt="木工道具图：课桌惊吓机关，1200×600×750mm参考，含假手弹出、翻板、推杆、检修口说明。" loading="lazy" src="guixiao_image2_assets/tech_desk_scare.png"/><figcaption>木工道具图：课桌惊吓机关，1200×600×750mm参考，含假手弹出、翻板、推杆、检修口说明。</figcaption></figure></div><div class="ai2-tagrow"><span>木工图</span><span>三视图</span><span>机关剖面</span><span>尺寸标注</span></div></div></div>
+<div class="flow">
+<h3><span class="time">18-25分钟</span>第四幕：单线进入女厕，门关上后才能开始</h3>
+<p><b>场景：</b>第二房女厕4㎡。两间隔间、洗手台、破镜子、水箱、拖把桶。只允许被点名玩家先进入，其他玩家暂留教室。</p>
+<p><b>单线玩家入场：</b>进入厕所后门自动回弹关上，门内不反锁，门外红灯亮。厕所只开一盏冷白顶灯，镜子上贴着“不要看第二隔间门缝”。</p>
+<p><span class="voice">语音004：</span>“值日生，确认厕所无人。确认第一隔间。确认第二隔间。确认水箱。确认镜子。确认完毕后，把检讨书放进第二隔间。”</p>
+<p><b>单线玩家操作：</b>按广播顺序打开第一隔间、敲第二隔间、摸水箱、看镜子。第一隔间空，第二隔间从里面敲三下。镜子雾化区域慢慢显出“别关灯”。</p>
+<p><span class="scare">惊吓：</span>玩家看镜子时，镜中短暂出现一个穿旧校服的女生站在身后；玩家回头后只看见墙上的空校服挂钩。第二次看镜子，校服挂钩上的袖章已经不见。</p>
+<p><span class="machine">机关：</span>in6厕所门磁簧闭合，mp3-004播放，out9厕所冷白灯30%，out10门外红灯亮；in7第一隔间门磁触发正确反馈；in8第二隔间敲门按钮触发out11隔间内敲门器反敲三下；out31镜面屏闪影0.8秒。</p>
+<p><span class="light">灯光：</span>冷白顶灯弱亮 → 第二隔间门缝红光0.5秒 → 镜面屏白闪 → 恢复冷白。</p>
+<p><span class="prop">道具：</span>检讨书碎片、第一隔间空厕纸筒、第二隔间门牌、水箱盖、破镜、校服挂钩。</p>
+<p><b>外场玩家目标：</b>教室讲台暗格里出现“总水闸面板”，他们必须根据单线玩家喊出的镜面提示，操作三个水闸。</p>
+<div class="ai2-block"><div class="ai2-title">场景效果图｜第二房女厕单线空间</div><p class="ai2-note">对应文案“第二房女厕4㎡”：两间隔间、洗手台、破镜子、水箱、拖把桶、冷白顶灯和门缝警示均以真实场景质感表现，方便控制狭小空间压迫感。</p><div class="ai2-grid one"><figure class="ai2-figure"><img alt="女厕场景效果图：破败瓷砖、半开隔间、湿地反光、镜面与“请勿靠近”警示。" loading="lazy" src="guixiao_image2_assets/scene_restroom.png"/><figcaption>女厕场景效果图：破败瓷砖、半开隔间、湿地反光、镜面与“请勿靠近”警示。</figcaption></figure></div><div class="ai2-tagrow"><span>场景效果图</span><span>女厕</span><span>单线压迫</span></div></div></div>
+<div class="flow">
+<h3><span class="time">25-33分钟</span>第五幕：教室辅助水闸，厕所镜面高能</h3>
+<p>单线玩家在厕所镜子上看到三行字，但每行只亮2秒：</p>
+<div class="quote">“先开冷水。不要开污水。最后开热水。她会醒。”</div>
+<p>外场玩家在教室讲台找到三个水闸开关：冷水、污水、热水。若开错污水，厕所内闪红灯并播放错误低吼；正确顺序为冷水→热水。</p>
+<p><span class="voice">语音005错误：</span>“你们又把门从外面关上了。”</p>
+<p><span class="voice">语音006正确：</span>“水声太大了。那天晚上，没有人听见我敲门。”</p>
+<p><span class="machine">机关：</span>in9冷水开关+in11热水开关顺序正确，out12镜面LED显字，out13马桶震动2秒，out14喷气0.3秒，out32校鞋落下，mp3-006播放；in10污水开关触发mp3-005错误音+out15红频闪3秒+out13马桶盖轻跳一次。</p>
+<p><span class="scare">高能点：</span>正确后，第二隔间门缝下方推出一只假手，手里夹着半张举报信；同一时间隔间内掉下一只旧校鞋，门缝里传来急促吸气声。假手使用低速推杆，不碰玩家身体，只把证据送到门缝外。</p>
+<p><span class="light">灯光：</span>错误为红频闪；正确为镜面蓝字、水箱背后冷光、第二隔间地面红光。</p>
+<p><span class="prop">获得道具：</span>半张举报信、录音笔电池、办公室钥匙牌。</p>
+<div class="ai2-block"><div class="ai2-title">场景细节图｜厕所镜面与门缝高能</div><p class="ai2-note">对应文案“镜面蓝字、第二隔间门缝推出证据、旧校鞋落下”：画面重点放在隔间内的日记、暗格、301编号和墙面留言，适合做线索摆放参考。</p><div class="ai2-grid one"><figure class="ai2-figure"><img alt="厕所隔间细节效果图：日记本、隐藏暗格、301周若雪/许清禾线索牌、墙面红字与水迹。" loading="lazy" src="guixiao_image2_assets/scene_restroom_stall_truth.png"/><figcaption>厕所隔间细节效果图：日记本、隐藏暗格、301周若雪/许清禾线索牌、墙面红字与水迹。</figcaption></figure></div><div class="ai2-tagrow"><span>场景细节</span><span>第二隔间</span><span>证据露出</span></div></div></div>
+<div class="flow">
+<h3><span class="time">33-39分钟</span>第六幕：第二隔间真相，单线返回</h3>
+<p>单线玩家拿到半张举报信后，厕所灯全灭，只剩镜子后方红光。镜面出现完整名字：“许清禾”。如果玩家读出名字，女声播放。如果不读，30秒后自动播放弱提示。</p>
+<p><span class="voice">语音007许清禾：</span>“他们叫我尸姐，叫久了，连老师都不写我的名字了。你能不能替我把名字带出去？”</p>
+<p><b>操作：</b>单线玩家把办公室钥匙牌贴在厕所门边感应区，厕所门打开，教室门同时解锁，所有玩家集合进入厕所。此时第二隔间门可打开，里面只有校服外套、哮喘药盒空壳和墙面抓痕。</p>
+<p><span class="scare">惊吓：</span>玩家打开第二隔间门时，挂在门后的校服外套突然滑落，露出墙上用红色手写的“我敲过门”。</p>
+<p><span class="machine">机关：</span>in12钥匙牌RFID，out16厕所门提示绿灯，out17教室至厕所门锁断电，mp3-007播放；in13第二隔间门磁开启后，out18隔间内蓝冷光亮，out33校服释放电磁铁断电。</p>
+<p><span class="light">灯光：</span>厕所全黑1秒 → 镜面红名“许清禾” → 读名后转蓝光 → 第二隔间冷光亮。</p>
+<p><b>转场：</b>药盒上写“药在办公室，谭老师保管”。玩家获得去办公室的明确动机。</p>
+<div class="ai2-block"><div class="ai2-title">木工道具图｜厕所隔间暗格机关</div><p class="ai2-note">对应文案“第二隔间门可打开，里面只有校服外套、药盒空壳和墙面抓痕”：暗格机关采用旋转/假墙式线索柜，图中含正视图、侧视图、俯视图、暗轴铰链和尺寸。</p><div class="ai2-grid one"><figure class="ai2-figure"><img alt="木工道具图：厕所隔间暗格机关，450×650×250mm参考，暗轴铰链90°旋转开启。" loading="lazy" src="guixiao_image2_assets/tech_restroom_hidden_cabinet.png"/><figcaption>木工道具图：厕所隔间暗格机关，450×650×250mm参考，暗轴铰链90°旋转开启。</figcaption></figure></div><div class="ai2-tagrow"><span>木工图</span><span>厕所暗格</span><span>三视图</span><span>铰链结构</span></div></div></div>
+<div class="flow">
+<h3><span class="time">39-45分钟</span>第七幕：办公室门前倒计时，主任来了</h3>
+<p>玩家拿着钥匙牌靠近办公室门，女厕灯突然变红，广播变成男声。门外脚步声从远到近，模拟“教导主任巡楼”。</p>
+<p><span class="voice">语音008男声：</span>“高三三班，谁让你们乱翻档案？所有人进办公室，三十秒内交出录音笔。否则今晚的点名，一个都不会少。”</p>
+<p><b>体验：</b>不是让玩家跑，而是让玩家在红灯、拍门和脚步声里快速把钥匙牌贴到办公室门上。办公室门打开后，身后厕所门重重合上。</p>
+<p><span class="scare">惊吓：</span>倒计时到10秒时，教室方向传来连续拍门，旧电视突然亮起雪花，屏幕上显示“17号未离校”。若玩家拖延，办公室门先不开，拍门声会加密。</p>
+<p><span class="machine">机关：</span>in14办公室钥匙牌RFID，mp3-008播放，out19走廊/厕所红灯追光，out20低频脚步声，out34教室门拍击器，延迟30秒out21办公室门锁断电，out22厕所门电磁吸合模拟门 slam。</p>
+<p><span class="light">灯光：</span>厕所红光追到门口 → 办公室门缝白光 → 进门后身后全黑。</p>
+<p><b>复位：</b>倒计时音频回开头，办公室钥匙牌放回厕所证据处。</p>
+<div class="ai2-block"><div class="ai2-title">转场氛围图｜办公室前压迫倒计时</div><p class="ai2-note">对应文案“主任巡楼、脚步声、拍门、办公室门缝白光”：使用旧办公室门口氛围做转场参考，门外黑场、红光追光和拍门声可按此压迫感执行。</p><div class="ai2-grid one"><figure class="ai2-figure"><img alt="办公室场景效果图：旧档案柜、校务公示栏、台灯、抽屉暗格与窗外压迫感。" loading="lazy" src="guixiao_image2_assets/scene_office.png"/><figcaption>办公室场景效果图：旧档案柜、校务公示栏、台灯、抽屉暗格与窗外压迫感。</figcaption></figure></div><div class="ai2-tagrow"><span>转场图</span><span>办公室入口</span><span>倒计时氛围</span></div></div></div>
+<div class="flow">
+<h3><span class="time">45-52分钟</span>第八幕：班主任办公室，档案互相打脸</h3>
+<p><b>场景：</b>第三房办公室3㎡。空间很窄，只有一张办公桌、档案柜、旧电话、墙上广播按钮、监控小屏。压迫感来自玩家必须挤在办公室里翻档案。</p>
+<p><b>玩家目标：</b>打开档案柜，找到药盒、完整录音笔和伪造退学说明。</p>
+<p><span class="prop">办公室线索：</span></p>
+<table>
+<tr><th>道具</th><th>藏点</th><th>信息</th><th>作用</th></tr>
+<tr><td>电话记录</td><td>电话机旁</td><td>10月17日22:16校医打来三次。</td><td>证明当晚学校知道有人出事。</td></tr>
+<tr><td>药盒</td><td>办公桌抽屉</td><td>许清禾哮喘药，标签日期10月17日。</td><td>证明药被扣在办公室。</td></tr>
+<tr><td>退学说明</td><td>档案柜A层</td><td>落款日期10月16日，但盖章油墨是10月18日。</td><td>证明退学记录伪造。</td></tr>
+<tr><td>录音笔</td><td>档案柜B层</td><td>缺电池，需装上厕所取得的电池。</td><td>播放谭老师威胁证据。</td></tr>
+</table>
+<p><b>解法：</b>玩家把药盒、电话记录、退学说明按时间顺序贴到办公桌三点IC区：10月16日退学说明、10月17日药盒、10月18日盖章记录。正确后档案柜B层打开。</p>
+<p><span class="voice">电话语音009A：</span>玩家拿起旧电话后，先听到校医录音：“谭老师，那个女生的药是不是在你那？她哮喘很严重，你不能把人关厕所里。”电话随后断线。</p>
+<p><span class="voice">录音笔语音009B：</span>“许清禾，你要是敢把录音交到广播站，你的助学金、保送资格，还有你妈在学校做保洁的工作，都会没有。今晚去厕所写检讨，写到知道自己错在哪为止。”</p>
+<p><span class="scare">惊吓：</span>电话断线后，办公桌抽屉自动弹开，里面药盒被红线绑住；监控屏出现厕所实时画面，但第二隔间门口多了一个模糊校服影子，3秒后消失。</p>
+<p><span class="machine">机关：</span>in15-in17三证据IC顺序正确，out23档案柜A锁断电，out24办公桌台灯亮；in18录音笔装电池微动触发mp3-009B，out25监控屏播放厕所第二隔间闪回视频；in24电话拿起触发mp3-009A+out35办公桌抽屉弹开。</p>
+<p><span class="light">灯光：</span>办公室台灯暖黄 → 电话响时绿光闪 → 抽屉弹开红光 → 监控屏蓝白闪影。</p>
+<div class="ai2-block"><div class="ai2-title">场景+木工道具图｜办公室档案互证</div><p class="ai2-note">对应文案“第三房办公室3㎡”：办公室场景用于美术氛围，控制台机关用于广播按钮、抽屉、暗格、档案柜、监控屏和证据放置点的生产参考。</p><div class="ai2-grid two"><figure class="ai2-figure"><img alt="办公室场景效果图：办公桌、校长室铭牌、旧电话、档案柜、公示栏与抽屉证据。" loading="lazy" src="guixiao_image2_assets/scene_office.png"/><figcaption>办公室场景效果图：办公桌、校长室铭牌、旧电话、档案柜、公示栏与抽屉证据。</figcaption></figure><figure class="ai2-figure"><img alt="木工道具图：办公室控制台机关，1500×650×950mm参考，含三视图、抽屉暗格、开关区、滑盖隐藏区。" loading="lazy" src="guixiao_image2_assets/tech_office_console.png"/><figcaption>木工道具图：办公室控制台机关，1500×650×950mm参考，含三视图、抽屉暗格、开关区、滑盖隐藏区。</figcaption></figure></div><div class="ai2-tagrow"><span>场景效果图</span><span>木工图</span><span>三视图</span><span>办公室机关</span></div></div></div>
+<div class="flow">
+<h3><span class="time">52-57分钟</span>第九幕：最终选择，销毁档案还是公开真相</h3>
+<p>办公室广播台出现两个按钮：“销毁档案”和“公开真相”。旁边贴着校规：“损害学校荣誉者，一律删除记录。”这是最终选择机关。</p>
+<p><b>错误选择：</b>玩家直接按“销毁档案”，办公室灯变红，档案柜门全部弹开又重关，播放男声嘲讽。远处教室的四张桌灯依次亮起，广播里全班同时回答“到”。</p>
+<p><span class="voice">语音010错误：</span>“很好。又一届学生学会了闭嘴。17号，继续缺勤。”</p>
+<p><b>正确选择：</b>玩家必须把三件证据放到广播台：举报信、药盒、录音笔，再按“公开真相”。</p>
+<p><span class="scare">惊吓：</span>错误按钮不是直接失败，而是让玩家听到“全班替17号答到”，制造二次压迫；正确按钮按下后，办公室门外拍门声突然停止，形成强烈反差。</p>
+<p><span class="machine">机关：</span>in19销毁按钮触发mp3-010错误+out26红频闪+out6课桌灯依次亮；in20-in22三证据IC同时有效+in23公开按钮，触发mp3-011，out27出口门锁延迟断电，out28出口绿灯亮。</p>
+<p><span class="light">灯光：</span>错误为红光和远处桌灯；正确为广播台白光、档案柜暖光、出口绿灯。</p>
+<p><b>逻辑闭环：</b>教室找到名字，厕所找到死亡位置，办公室找到责任人；最终不是“逃出去”，而是“把名字播出去”。</p>
+<div class="ai2-block"><div class="ai2-title">终局场景图｜公开真相/销毁档案选择</div><p class="ai2-note">对应文案“销毁档案/公开真相”最终选择：画面以悼念墙、照片墙、证据散落、单椅和红色烛光形成情绪释放，适合做结尾灯光和投影气氛参考。</p><div class="ai2-grid one"><figure class="ai2-figure"><img alt="最终揭露场景效果图：悼念墙、照片墙、红色烛光、冷月光和远处女生剪影。" loading="lazy" src="guixiao_image2_assets/scene_final_reveal.png"/><figcaption>最终揭露场景效果图：悼念墙、照片墙、红色烛光、冷月光和远处女生剪影。</figcaption></figure></div><div class="ai2-tagrow"><span>终局场景</span><span>选择机关</span><span>情绪释放</span></div></div></div>
+<div class="flow">
+<h3><span class="time">57-60分钟</span>第十幕：结局广播，不要叫她尸姐</h3>
+<p>正确触发后，办公室广播灯亮，旧楼所有红灯熄灭，只留一束冷白光照在墙上的毕业照。广播完整播放最后一段女声。</p>
+<p><span class="voice">语音011结局：</span>“我是高三三班17号，许清禾。2009年10月17日，我没有退学，也没有装神弄鬼。我只是想把真相说出去。谢谢你们。还有，别再叫我尸姐了。”</p>
+<p>结局后出口打开，墙上投影显示校报标题：“青槐中学旧案重启调查，许清禾姓名恢复。”</p>
+<p><span class="good">成功结局：</span>公开真相，出口打开。玩家带着“她有名字”的情绪离场，恐怖后有释放感。</p>
+<p><span class="warn">失败假结局：</span>销毁档案只触发错误音，不真正结束。可用于提醒玩家还有证据未放齐。</p>
+<div class="ai2-block"><div class="ai2-title">结局展示图｜不要叫她尸姐</div><p class="ai2-note">对应文案“我是高三三班17号，许清禾”：结局可回到主海报视觉，强调她有名字、旧案重启、玩家带着释放感离场。</p><div class="ai2-grid one"><figure class="ai2-figure"><img alt="结局/宣传复用图：用于出口屏、复盘封面、结局拍照墙。" loading="lazy" src="guixiao_image2_assets/poster_main.png"/><figcaption>结局/宣传复用图：用于出口屏、复盘封面、结局拍照墙。</figcaption></figure></div><div class="ai2-tagrow"><span>结局屏</span><span>出口拍照</span><span>复盘封面</span></div></div></div>
+</section>
+<section>
+<h2>九、单线任务专项设计</h2>
+<table>
+<tr><th>节点</th><th>设计目的</th><th>玩家动作</th><th>恐怖反馈</th><th>安全设计</th></tr>
+<tr><td>公开点名</td><td>制造社交压力，让单线不是硬派发。</td><td>被红灯照中的玩家戴袖章。</td><td>全教室灯灭，广播点名。</td><td>可中控换人。</td></tr>
+<tr><td>桌洞假手</td><td>把17号桌从线索点升级成第一强惊吓。</td><td>玩家拉出袖章或检讨书。</td><td>软胶假手弹出半掌后回收。</td><td>不碰玩家，弹出距离小于12cm。</td></tr>
+<tr><td>单人进女厕</td><td>小面积核心高能。</td><td>进入厕所，关门，按顺序检查隔间。</td><td>隔间反敲、镜面显字。</td><td>门内可开，摄像头监控。</td></tr>
+<tr><td>镜面闪影</td><td>用无NPC方式制造“身后有人”。</td><td>玩家按流程看镜子。</td><td>校服影子闪现0.8秒。</td><td>纯屏幕/贴膜效果。</td></tr>
+<tr><td>教室水闸辅助</td><td>避免其他玩家闲置。</td><td>外场根据单线玩家描述开冷水/热水。</td><td>开错红频闪，开对马桶震动。</td><td>无真实水流，全部为假阀门。</td></tr>
+<tr><td>假手递证据</td><td>短视频记忆点。</td><td>单线玩家从第二隔间门缝取证据。</td><td>假手低速推出，配合女声。</td><td>推杆限位，不接触身体。</td></tr>
+<tr><td>校服滑落</td><td>让玩家确认第二隔间曾经有人被困。</td><td>打开第二隔间门。</td><td>校服滑落，露出“我敲过门”。</td><td>轻物释放，避开头部。</td></tr>
+<tr><td>读出名字</td><td>完成情绪反转。</td><td>单线玩家念“许清禾”。</td><td>红光转蓝光，门开。</td><td>若玩家不读，30秒后自动提示。</td></tr>
+<tr><td>办公室电话</td><td>补强办公室压迫，不让第三房只剩读档案。</td><td>玩家拿起旧电话。</td><td>校医录音、抽屉弹开、监控闪影。</td><td>抽屉限位，屏幕闪影无真人。</td></tr>
+</table>
+</section>
+<section>
+<h2>十、机关流程表</h2>
+<h3>机关清单简表：</h3>
+<table>
+<tr><th>序号</th><th>机关名称</th><th>所在房间</th><th>玩家动作</th><th>输出效果</th><th>用途</th></tr>
+<tr><td>01</td><td>黑板四点复原</td><td>教室</td><td>贴回四张线索材料</td><td>暗格打开、UV显字、桌底敲击</td><td>建立17号与第二隔间</td></tr>
+<tr><td>02</td><td>17号桌洞假手</td><td>教室</td><td>打开桌洞取袖章</td><td>假手弹出、红灯点名</td><td>第一强惊吓+单线触发</td></tr>
+<tr><td>03</td><td>公开点名灯</td><td>教室</td><td>袖章取物</td><td>四桌红灯轮扫，指定玩家亮灯</td><td>公开选出单线玩家</td></tr>
+<tr><td>04</td><td>厕所门磁单线</td><td>厕所</td><td>单线玩家关门</td><td>冷白灯、门外红灯、广播流程</td><td>单线开始</td></tr>
+<tr><td>05</td><td>第二隔间反敲</td><td>厕所</td><td>玩家敲门/开门磁</td><td>隔间内反敲三下</td><td>制造隔间内有人</td></tr>
+<tr><td>06</td><td>镜面闪影</td><td>厕所</td><td>检查镜子</td><td>校服影子闪现</td><td>无NPC身后惊吓</td></tr>
+<tr><td>07</td><td>教室水闸协作</td><td>教室/厕所</td><td>冷水→热水</td><td>马桶震动、喷气、校鞋掉落</td><td>外场辅助单线</td></tr>
+<tr><td>08</td><td>第二隔间假手递证</td><td>厕所</td><td>水闸正确后自动</td><td>假手从门缝推出举报信</td><td>高能+关键证据</td></tr>
+<tr><td>09</td><td>办公室倒计时</td><td>厕所/办公室门</td><td>钥匙牌贴门</td><td>红光追光、拍门、脚步低频</td><td>模拟无NPC追逐</td></tr>
+<tr><td>10</td><td>电话抽屉</td><td>办公室</td><td>拿起旧电话</td><td>电话录音、抽屉弹开、监控闪影</td><td>获得药盒和真相压力</td></tr>
+<tr><td>11</td><td>最终双按钮</td><td>办公室</td><td>放三证据并选择</td><td>错误全班答到，正确出口开</td><td>结局分支</td></tr>
+</table>
+<h3>端口流程表：</h3>
+<table>
+<tr><th>编号</th><th>场景</th><th>输入端口</th><th>触发方式</th><th>输出端口</th><th>输出动作</th><th>音频/延迟</th><th>备注</th></tr>
+<tr><td>01</td><td>开场</td><td>in0中控开局</td><td>遥控/后台</td><td>out1/out2/out3</td><td>教室灯暗、黑板红灯、门锁通电</td><td>mp3-001</td><td>游戏开始</td></tr>
+<tr><td>02</td><td>黑板复原</td><td>in1-in4四点IC</td><td>材料贴对</td><td>out4/out5</td><td>黑板暗格开、UV亮</td><td>mp3-002</td><td>出现第二隔间</td></tr>
+<tr><td>03</td><td>公开点名</td><td>in5袖章取物</td><td>取出袖章</td><td>out6/out7/out8/out30</td><td>课桌红灯轮闪、指定座位亮、厕所门开8秒、桌洞假手弹出回收</td><td>mp3-003</td><td>可中控指定座位</td></tr>
+<tr><td>04</td><td>厕所入场</td><td>in6厕所门磁</td><td>门关闭</td><td>out9/out10/out31</td><td>厕所灯30%、门外红灯、镜面屏闪影</td><td>mp3-004/延迟12秒</td><td>单线开始</td></tr>
+<tr><td>05</td><td>隔间检查</td><td>in7/in8</td><td>开第一隔、敲第二隔</td><td>out11</td><td>隔间反敲三下</td><td>无延迟</td><td>吓点前置</td></tr>
+<tr><td>06</td><td>水闸错误</td><td>in10污水开关</td><td>误开</td><td>out15</td><td>厕所红频闪</td><td>mp3-005</td><td>不锁死流程</td></tr>
+<tr><td>07</td><td>水闸正确</td><td>in9+in11</td><td>冷水后热水</td><td>out12/out13/out14/out32</td><td>镜面显字、马桶震动、喷气、旧校鞋掉落</td><td>mp3-006</td><td>假阀门</td></tr>
+<tr><td>08</td><td>证据推出</td><td>水闸正确后自动</td><td>程序延迟3秒</td><td>out29</td><td>第二隔间假手推杆推出</td><td>女声耳语</td><td>限位回收</td></tr>
+<tr><td>09</td><td>单线结束</td><td>in12钥匙牌RFID/in13隔间门磁</td><td>贴门口感应区/打开第二隔间</td><td>out16/out17/out18/out33</td><td>门提示绿灯、教室门开、隔间蓝光、校服释放滑落</td><td>mp3-007</td><td>全员集合</td></tr>
+<tr><td>10</td><td>办公室倒计时</td><td>in14钥匙牌RFID</td><td>贴办公室门</td><td>out19/out20/out21/out22/out34</td><td>红光追光、脚步声、办公室门开、厕所门slam、教室拍门器</td><td>mp3-008/30秒</td><td>模拟追逐</td></tr>
+<tr><td>11</td><td>档案柜</td><td>in15-in17三证据IC</td><td>按时间排序</td><td>out23/out24</td><td>档案柜开、台灯亮</td><td>无</td><td>办公室核心谜题</td></tr>
+<tr><td>12</td><td>电话/录音笔</td><td>in24电话拿起/in18电池微动</td><td>拿起旧电话/装入电池</td><td>out35/out25</td><td>办公桌抽屉弹开、监控屏播放闪回</td><td>mp3-009A/009B</td><td>真相揭示</td></tr>
+<tr><td>13</td><td>错误结局</td><td>in19销毁按钮</td><td>按下</td><td>out26/out6</td><td>红频闪，远处课桌灯依次亮，门不开</td><td>mp3-010</td><td>错误反馈</td></tr>
+<tr><td>14</td><td>成功结局</td><td>in20-in23</td><td>三证据+公开按钮</td><td>out27/out28</td><td>出口门开、绿灯亮</td><td>mp3-011/延迟45秒</td><td>通关</td></tr>
+</table>
+<div class="ai2-block"><div class="ai2-title">机关道具图纸汇总｜木工/电控交接</div><p class="ai2-note">本组图纸为施工参考：桌洞惊吓、厕所隔间暗格、办公室控制台三类核心机关均包含三视图和尺寸。实际落地需按现场净尺寸、消防要求和玩家安全距离复尺。</p><div class="ai2-grid three"><figure class="ai2-figure"><img alt="课桌惊吓机关图纸" loading="lazy" src="guixiao_image2_assets/tech_desk_scare.png"/><figcaption>课桌惊吓机关图纸</figcaption></figure><figure class="ai2-figure"><img alt="厕所隔间暗格机关图纸" loading="lazy" src="guixiao_image2_assets/tech_restroom_hidden_cabinet.png"/><figcaption>厕所隔间暗格机关图纸</figcaption></figure><figure class="ai2-figure"><img alt="办公室控制台机关图纸" loading="lazy" src="guixiao_image2_assets/tech_office_console.png"/><figcaption>办公室控制台机关图纸</figcaption></figure></div><div class="ai2-tagrow"><span>木工交接</span><span>机关交接</span><span>安全复尺</span></div></div></section>
+<section>
+<h2>十一、配音与音效清单</h2>
+<table>
+<tr><th>编号</th><th>名称</th><th>触发点</th><th>建议时长</th><th>声音方向</th></tr>
+<tr><td>001</td><td>晚自习开始</td><td>开场</td><td>35s</td><td>老广播，冷淡女播报</td></tr>
+<tr><td>001S</td><td>17号桌洞刮木声</td><td>开场语音后</td><td>4s</td><td>近距离指甲刮木，音量不宜过大</td></tr>
+<tr><td>002</td><td>点名17号</td><td>黑板复原</td><td>28s</td><td>男老师，轻蔑</td></tr>
+<tr><td>002S</td><td>全班课桌敲击</td><td>语音“装死”处</td><td>1s</td><td>四点同步木质敲击</td></tr>
+<tr><td>003</td><td>值日生去女厕</td><td>袖章触发</td><td>30s</td><td>教室广播，强命令感</td></tr>
+<tr><td>004</td><td>厕所检查流程</td><td>厕所门关</td><td>50s</td><td>流程指令，像校规</td></tr>
+<tr><td>004S</td><td>第二隔间反敲</td><td>单线敲门</td><td>3s</td><td>三下空心门板声</td></tr>
+<tr><td>005</td><td>污水错误</td><td>开错水闸</td><td>12s</td><td>贴脸低语</td></tr>
+<tr><td>006</td><td>水声真相</td><td>水闸正确</td><td>35s</td><td>女声，远处回声</td></tr>
+<tr><td>006S</td><td>急促吸气/水箱响</td><td>假手递证据</td><td>8s</td><td>呼吸声从第二隔间近喇叭出</td></tr>
+<tr><td>007</td><td>许清禾请求</td><td>读出名字/钥匙牌</td><td>45s</td><td>情绪压低，不哭腔</td></tr>
+<tr><td>008</td><td>主任来了</td><td>办公室门前</td><td>35s</td><td>男声压迫+脚步低频</td></tr>
+<tr><td>008S</td><td>倒计时拍门</td><td>办公室门前10秒</td><td>10s</td><td>教室远处拍门，逐渐加密</td></tr>
+<tr><td>009A</td><td>校医电话</td><td>拿起旧电话</td><td>25s</td><td>电话失真，急促求助</td></tr>
+<tr><td>009B</td><td>录音笔证据</td><td>装电池</td><td>65s</td><td>真实录音质感</td></tr>
+<tr><td>010</td><td>销毁错误</td><td>按错按钮</td><td>18s</td><td>嘲讽，循环可打断</td></tr>
+<tr><td>010S</td><td>全班答到</td><td>销毁错误后</td><td>8s</td><td>多人童声/学生声从教室方向传来</td></tr>
+<tr><td>011</td><td>成功广播</td><td>公开真相</td><td>70s</td><td>清晰女声，最后释然</td></tr>
+</table>
+</section>
+<section>
+<h2>十二、场景软装与物料清单</h2>
+<div class="grid two">
+<div class="card">
+<div class="label">打印物料</div>
+<p>座位表残片、成绩排名、值日表、校庆照片、检讨书碎片、举报信两半、退学说明、电话记录、校规牌、办公室档案标签、厕所警示贴、毕业照、校报结局页、镜面红字贴膜、“我敲过门”墙面字、17号未离校电视画面。</p>
+</div>
+<div class="card">
+<div class="label">实体道具</div>
+<p>红色值日袖章、半截钥匙、办公室钥匙牌、哮喘药盒、录音笔、电池、旧电话、课桌牌、黑板擦、档案袋、教师印章、软胶假手、旧校鞋、旧校服、红线、空药盒壳。</p>
+</div>
+</div>
+<table>
+<tr><th>房间</th><th>软装/木工</th><th>机关硬件</th><th>备注</th></tr>
+<tr><td>教室</td><td>4张旧课桌、黑板、讲台、奖状墙、旧电视壳</td><td>IC感应4点、桌灯4点、UV灯、暗格锁、门锁、桌洞假手、桌底敲击器、电视继电器</td><td>课桌可做旧，桌洞内留检修口，假手弹出距离受限。</td></tr>
+<tr><td>厕所</td><td>两隔间、洗手台、破镜、水箱、拖把桶、校服挂钩</td><td>门磁、敲门器、喷气、震动马达、假手推杆、镜面LED/屏、校鞋释放、校服释放</td><td>无真实水，地面防滑，所有掉落物为轻物。</td></tr>
+<tr><td>办公室</td><td>办公桌、档案柜、电话、广播台、监控小屏</td><td>三点IC、按钮2个、档案柜锁、屏幕继电器、电话开关、抽屉弹开、出口门锁</td><td>3㎡空间要减少可移动杂物，抽屉弹开做限位。</td></tr>
+</table>
+<div class="ai2-block"><div class="ai2-title">打印物料生产板｜统一视觉规范</div><p class="ai2-note">用于美工拆版和制作打样，建议全部做旧：80-120g米黄纸、局部咖啡水/茶水染色、红章、手写字迹、破损边角、档案袋封存。</p><div class="ai2-grid one"><figure class="ai2-figure"><img alt="打印物料总览图：学生证、教师证、成绩单、名册、校规、失踪通告、日记、纸条、档案、结局卡。" loading="lazy" src="guixiao_image2_assets/print_materials_board.png"/><figcaption>打印物料总览图：学生证、教师证、成绩单、名册、校规、失踪通告、日记、纸条、档案、结局卡。</figcaption></figure></div><div class="ai2-tagrow"><span>打印物料</span><span>做旧纸张</span><span>档案封存</span></div></div></section>
+<section>
+<h2>十三、结局设计</h2>
+<table>
+<tr><th>结局</th><th>触发条件</th><th>表现</th><th>复盘话术</th><th>运营价值</th></tr>
+<tr>
+<td class="good">真结局：她有名字</td>
+<td>举报信、药盒、录音笔三证据放到广播台，并按“公开真相”。</td>
+<td>红光熄灭，广播台白灯亮，许清禾完整自述，出口绿灯开启。</td>
+<td>“你们不是打败了她，而是终于把她的名字还给她。”</td>
+<td>情绪释放强，适合复盘和短视频收尾。</td>
+</tr>
+<tr>
+<td class="warn">假失败：继续缺勤</td>
+<td>未放齐证据直接按“销毁档案”。</td>
+<td>办公室红频闪，远处教室桌灯依次亮，全班回答“到”，出口不开。</td>
+<td>“你们刚刚做了当年所有人都做过的选择：闭嘴。”</td>
+<td>给玩家二次压力，但不真正结束，方便纠错。</td>
+</tr>
+<tr>
+<td>超时结局：旧楼封存</td>
+<td>60分钟超时且未公开真相。</td>
+<td>广播播放“17号继续缺勤”，出口由工作人员开启。</td>
+<td>“真相没有消失，只是又被锁回了档案柜。”</td>
+<td>便于控场，适合低完成度队伍。</td>
+</tr>
+</table>
+</section>
+<section>
+<h2>十四、运营建议</h2>
+<table>
+<tr><th>运营项</th><th>建议</th><th>原因</th></tr>
+<tr><td>推荐人数</td><td>3人最佳，2人可玩，4人会稍挤但压迫感更强。</td><td>办公室3㎡偏小，3人动线最舒服。</td></tr>
+<tr><td>恐怖版本</td><td>标准版保留所有惊吓；微恐版关闭桌洞假手、镜面影子和红频闪，只保留广播与反敲。</td><td>适配胆小客群和白天场。</td></tr>
+<tr><td>单线换人</td><td>允许被点名玩家换人，但必须由另一个玩家戴袖章进入。</td><td>降低退场风险，又保留公开点名仪式感。</td></tr>
+<tr><td>滚场节奏</td><td>建议70-75分钟一车，含60分钟游戏和12分钟复位。</td><td>加强版机关多，复位不要压得太紧。</td></tr>
+<tr><td>售卖话术</td><td>“15㎡无NPC校园恐怖，女厕单线，马桶高能，最终不要再叫她尸姐。”</td><td>面积、玩法、情绪点都明确。</td></tr>
+</table>
+</section>
+<section>
+<h2>十五、中控话术与提示</h2>
+<table>
+<tr><th>卡点</th><th>轻提示</th><th>强提示</th><th>答案/操作</th></tr>
+<tr><td>找不到17号</td><td>“同学，座位表不会只贴在一处。”</td><td>“成绩、值日、座位、照片，四样都要回到黑板。”</td><td>四材料贴黑板IC区。</td></tr>
+<tr><td>不敢单线</td><td>“值日生可以申请替换，但班级必须有人去。”</td><td>工作人员口播允许换人。</td><td>换另一玩家戴袖章进入。</td></tr>
+<tr><td>厕所水闸卡住</td><td>“镜子里的字不是给一个人看的。”</td><td>“厕所里的人读，教室里的人开水闸。”</td><td>冷水→热水，不开污水。</td></tr>
+<tr><td>单线过度害怕</td><td>“值日生，门没有锁。你只需要完成检查。”</td><td>中控可打开厕所门，允许同伴在门口陪同。</td><td>保留单线任务，但降低隔离感。</td></tr>
+<tr><td>办公室档案不会排</td><td>“日期是真的，盖章未必是真的。”</td><td>“先看退学日期，再看药盒日期，最后看盖章。”</td><td>10月16→10月17→10月18。</td></tr>
+<tr><td>电话没拿起</td><td>“办公室里最吵的东西，往往不是人。”</td><td>“先接电话，抽屉才会开。”</td><td>拿起旧电话触发校医录音。</td></tr>
+<tr><td>最终按错</td><td>播放错误语音即可。</td><td>“证据还没有上广播台。”</td><td>放三证据再按公开。</td></tr>
+</table>
+</section>
+<section>
+<h2>十六、复位与安全</h2>
+<table>
+<tr><th>房间</th><th>复位内容</th><th>安全检查</th><th>预计时间</th></tr>
+<tr><td>教室</td><td>四材料回藏点，袖章回桌洞，暗格关，桌灯复位，黑板UV关闭，桌洞假手回收，电视画面回雪花。</td><td>桌角软包、暗格不卡手、门锁可手动开，假手弹出测试一次。</td><td>4分钟</td></tr>
+<tr><td>厕所</td><td>举报信半张夹回假手，钥匙牌回水箱，隔间门关，假手回收，镜面LED清零，校鞋放回释放点，校服挂回门后。</td><td>地面干燥、防滑，喷气压力测试，门内应急有效，掉落物不在头顶正上方。</td><td>5分钟</td></tr>
+<tr><td>办公室</td><td>药盒、录音笔、电池、退学说明、电话记录归位；按钮复位；档案柜上锁；电话放回；抽屉推回；监控视频回初始画面。</td><td>空间拥挤处无尖角，抽屉弹出限位，出口门断电能开。</td><td>4分钟</td></tr>
+</table>
+<div class="good">整场复位建议控制在12-13分钟内。加强版惊吓点更多，但仍适合小面积滚场；无NPC版本主要人工成本在中控观察、单线安全确认和道具复位。</div>
+</section>
+<section>
+<h2>十七、短视频传播钩子</h2>
+<div class="grid">
+<div class="card"><div class="label">钩子一：17号桌洞</div><p>玩家打开桌洞，软胶假手突然抓住检讨书，广播同时点名17号。</p></div>
+<div class="card"><div class="label">钩子二：谁被点名？</div><p>黑板红灯扫过全员，最后停在一个玩家面前：“值日生，去女厕第二隔间。”</p></div>
+<div class="card"><div class="label">钩子三：厕所单线</div><p>玩家单独站在女厕，镜子里出现身后校服影子，第二隔间反敲三下。</p></div>
+<div class="card"><div class="label">钩子四：马桶高能</div><p>外场开对水闸后，马桶震动、喷气，假手从隔间门缝递出举报信，旧校鞋掉下。</p></div>
+<div class="card"><div class="label">钩子五：不要叫她尸姐</div><p>单线玩家读出“许清禾”，红光变蓝光，女声说“你能不能替我把名字带出去？”</p></div>
+<div class="card"><div class="label">钩子六：主任来了</div><p>办公室门前倒计时30秒，教室方向疯狂拍门，旧电视显示“17号未离校”。</p></div>
+<div class="card"><div class="label">钩子七：最终选择</div><p>办公室两个按钮：“销毁档案”和“公开真相”。按错后全班从远处回答“到”。</p></div>
+<div class="card"><div class="label">钩子八：情绪落点</div><p>最后广播：“我是高三三班17号，许清禾。别再叫我尸姐了。”</p></div>
+</div>
+</section>
+<section>
+<h2>十八、授权交付目录建议</h2>
+<div class="toc">
+<div>1文案流程</div>
+<div>2主题配音</div>
+<div>3主题木工</div>
+<div>4物料打印</div>
+<div>5机关流程</div>
+<div>6机关点位</div>
+<div>7机关采购</div>
+<div>8软装采购</div>
+<div>9格局图</div>
+<div>10效果图</div>
+<div>11视频物料</div>
+<div>12主题海报</div>
+<div>13主题实景图</div>
+<div>14购买参考链接</div>
+<div>15机关邮寄表单</div>
+<div>复位/中控话术</div>
+</div>
+
+<div class="ai2-block">
+<div class="ai2-title">image2高级图纸交付清单</div>
+<p class="ai2-note">以下图片文件已随HTML放在同级素材文件夹 <b>guixiao_image2_assets</b> 中，可单独发给木工、美工、灯光/电控执行。</p>
+<table class="ai2-material-table">
+<thead><tr><th>类型</th><th>文件</th><th>对应文案位置</th><th>用途</th></tr></thead>
+<tbody>
+<tr><td>海报图</td><td>poster_main.png</td><td>封面 / 第十幕结局</td><td>宣传首图、出口屏、结局拍照墙</td></tr>
+<tr><td>场景效果图</td><td>scene_classroom.png</td><td>第一幕旧教室</td><td>教室布景、灯光、软装氛围参考</td></tr>
+<tr><td>场景效果图</td><td>scene_restroom.png</td><td>第四幕女厕单线</td><td>厕所布景、隔间、镜面、水迹参考</td></tr>
+<tr><td>场景细节图</td><td>scene_restroom_stall_truth.png</td><td>第五幕/第六幕第二隔间</td><td>暗格、日记、墙面留言、证据摆放参考</td></tr>
+<tr><td>场景效果图</td><td>scene_office.png</td><td>第七幕/第八幕办公室</td><td>办公室档案调查空间参考</td></tr>
+<tr><td>终局效果图</td><td>scene_final_reveal.png</td><td>第九幕最终选择</td><td>最终公开真相/悼念墙氛围参考</td></tr>
+<tr><td>木工图</td><td>tech_desk_scare.png</td><td>第三幕17号桌洞</td><td>课桌惊吓机关，含尺寸与三视图</td></tr>
+<tr><td>木工图</td><td>tech_restroom_hidden_cabinet.png</td><td>第六幕第二隔间</td><td>厕所暗格机关，含尺寸与三视图</td></tr>
+<tr><td>木工图</td><td>tech_office_console.png</td><td>第八幕办公室</td><td>控制台机关，含尺寸与三视图</td></tr>
+<tr><td>打印物料</td><td>print_materials_board.png</td><td>第二幕/第十二节物料清单</td><td>身份卡、成绩单、档案、日记、结局卡</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+</main>
+</body>
+</html>
